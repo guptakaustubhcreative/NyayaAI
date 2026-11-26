@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: nyayaai-cloud
+    runtime: docker
+    plan: standard
+    healthCheckPath: /health
+    envVars:
+      - key: CLOUD_MODE
+        value: '1'
+      - key: SECURE_COOKIE
+        value: '1'
+      - key: ALLOW_REGISTRATION
+        value: '0'
+      - key: SAVE_HISTORY
+        value: '0'
+      - key: MONGO_URI
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.1-8b-instant
+
